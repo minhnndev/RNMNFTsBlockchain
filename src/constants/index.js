@@ -1,4 +1,6 @@
-import theme, {COLORS, SIZES, FONTS} from './theme';
+import constants from './constants';
+import dummyData from './dummy';
+import theme, {COLORS, SIZES, FONTS, NAME} from './theme';
 import icons from './icons';
 
-export {theme, COLORS, SIZES, FONTS, icons};
+export {constants, dummyData, theme, COLORS, SIZES, FONTS, icons, NAME};
