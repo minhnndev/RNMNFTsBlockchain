@@ -2,7 +2,8 @@ import React, {useState} from 'react';
 import {FlatList, Text, TouchableOpacity, View, Image} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {connect} from 'react-redux';
-import {useFocusEffect} from '@react-navigation/native';
+import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {SharedElement} from 'react-native-shared-element';
 
 import {Main} from '../';
 import {COLORS, FONTS, icons, SIZES, NAME} from '../../constants';
@@ -11,21 +12,26 @@ import {styles} from './style';
 import {nftAssets} from './data';
 
 const Home = props => {
+  const navigation = useNavigation();
   const renderItemAssets = () => {
     return (
-      <View style={styles.listAssets}>
+      <View style={styles.flex1}>
         <FlatList
+          contentContainerStyle={styles.listAssets}
           data={nftAssets}
           keyExtractor={item => item.token_id}
           renderItem={({item}) => {
             return (
               <View style={styles.containerAssets}>
-                <TouchableOpacity>
-                  <Image
-                    style={styles.imageAssets}
-                    source={item.image_url}
-                    resizeMode="cover"
-                  />
+                <TouchableOpacity
+                  onPress={() => navigation.navigate('Details', {item})}>
+                  <SharedElement id={`${item.token_id}.photo`}>
+                    <Image
+                      style={styles.imageAssets}
+                      source={item.image_url}
+                      resizeMode="cover"
+                    />
+                  </SharedElement>
                 </TouchableOpacity>
                 <View style={styles.dataAssets}>
                   <View>
@@ -54,7 +60,7 @@ const Home = props => {
         <View style={styles.header}>
           <View style={styles.headerItem}>
             <Image
-              style={styles.logo}
+              style={[styles.logo, {marginLeft: -SIZES.base}]}
               source={require('../../assets/image/ethereumAnimated.gif')}
               resizeMode="contain"
             />
@@ -72,8 +78,8 @@ const Home = props => {
             <Feather name="chevron-right" size={28} color={COLORS.white} />
           </View>
           {/* ITEM */}
-          {renderItemAssets()}
         </View>
+        {renderItemAssets()}
       </View>
     </Main>
   );

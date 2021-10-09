@@ -5,8 +5,6 @@ export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.black,
-    paddingTop: SIZES.padding - 4,
-    paddingHorizontal: SIZES.padding,
   },
   flex1: {
     flex: 1,
@@ -15,6 +13,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingTop: SIZES.padding - 4,
+    paddingHorizontal: SIZES.padding,
   },
   logo: {
     width: 40,
@@ -34,9 +34,11 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: SIZES.padding,
   },
   main: {
     marginTop: SIZES.padding,
+    marginHorizontal: SIZES.padding,
   },
   title: {
     ...FONTS.h1,
@@ -44,8 +46,7 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   listAssets: {
-    marginTop: 20,
-    marginBottom: 80,
+    marginHorizontal: SIZES.padding,
   },
   containerAssets: {
     marginBottom: SIZES.padding * 2,
@@ -61,7 +62,7 @@ export const styles = StyleSheet.create({
     height: 250,
   },
   dataAssets: {
-    backgroundColor: '#232631',
+    backgroundColor: COLORS.darkBlue,
     borderBottomLeftRadius: SIZES.radius,
     borderBottomRightRadius: SIZES.radius,
     padding: SIZES.radius,
