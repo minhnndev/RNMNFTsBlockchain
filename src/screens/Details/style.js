@@ -12,6 +12,11 @@ export const styles = StyleSheet.create({
     top: 32,
     zIndex: 2,
   },
+  image: {
+    marginHorizontal: SIZES.radius,
+    marginTop: SIZES.padding - 4,
+    borderRadius: SIZES.radius,
+  },
   containerDeal: {
     backgroundColor: COLORS.darkBlue,
     padding: SIZES.radius,

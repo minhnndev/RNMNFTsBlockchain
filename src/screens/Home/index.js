@@ -17,9 +17,16 @@ const Home = props => {
     return (
       <View style={styles.flex1}>
         <FlatList
+          style={styles.main}
           contentContainerStyle={styles.listAssets}
           data={nftAssets}
           keyExtractor={item => item.token_id}
+          ListHeaderComponent={
+            <View style={styles.rowBetween}>
+              <Text style={styles.title}>Trending</Text>
+              <Feather name="chevron-right" size={28} color={COLORS.white} />
+            </View>
+          }
           renderItem={({item}) => {
             return (
               <View style={styles.containerAssets}>
@@ -71,13 +78,6 @@ const Home = props => {
             source={require('../../assets/image/isnotpengu.png')}
             resizeMode="cover"
           />
-        </View>
-        <View style={styles.main}>
-          <View style={styles.rowBetween}>
-            <Text style={styles.title}>Trending</Text>
-            <Feather name="chevron-right" size={28} color={COLORS.white} />
-          </View>
-          {/* ITEM */}
         </View>
         {renderItemAssets()}
       </View>

@@ -42,7 +42,7 @@ const Details = ({navigation, route}) => {
           <Image
             source={item.image_url}
             resizeMode="cover"
-            style={{width: SIZES.width}}
+            style={styles.image}
           />
         </SharedElement>
         <View style={{marginHorizontal: SIZES.padding}}>

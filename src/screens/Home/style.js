@@ -38,7 +38,6 @@ export const styles = StyleSheet.create({
   },
   main: {
     marginTop: SIZES.padding,
-    marginHorizontal: SIZES.padding,
   },
   title: {
     ...FONTS.h1,

@@ -50,7 +50,7 @@ const OptionSetting = ({title, value, type, onPress}) => {
   );
 };
 
-const Profile = () => {
+const Profile = ({navigation}) => {
   const [faceID, setFaceID] = useState();
   return (
     <Main>
@@ -75,6 +75,12 @@ const Profile = () => {
             </View>
           </View>
           <SectionTitle title="APP" />
+          <OptionSetting
+            title="Your Wallet"
+            value="Metamask"
+            type="button"
+            onPress={() => navigation.navigate('Connect')}
+          />
           <OptionSetting
             title="Screen"
             value="Home"

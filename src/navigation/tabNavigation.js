@@ -58,11 +58,7 @@ const Tabs = ({setTradeModalVisibility, isTradeModalVisible}) => {
           tabBarIcon: ({focused}) => {
             if (!isTradeModalVisible) {
               return (
-                <TabIcon
-                  focused={focused}
-                  icon={icons.briefcase}
-                  label="Portfolio"
-                />
+                <TabIcon focused={focused} icon={icons.search} label="Search" />
               );
             }
           },
@@ -83,9 +79,9 @@ const Tabs = ({setTradeModalVisibility, isTradeModalVisible}) => {
             return (
               <TabIcon
                 focused={focused}
-                icon={isTradeModalVisible ? icons.close : icons.trade}
+                icon={isTradeModalVisible ? icons.close : icons.plus}
                 iconStyle={isTradeModalVisible ? {width: 15, height: 15} : null}
-                label={isTradeModalVisible ? 'Close' : 'Trade'}
+                label={isTradeModalVisible ? 'Close' : 'Create'}
                 isTrade={true}
               />
             );

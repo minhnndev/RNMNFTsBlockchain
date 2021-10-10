@@ -48,7 +48,7 @@ export const SIZES = {
   largeTitle: 40,
   h1: 30,
   h2: 24,
-  h3: 16,
+  h3: 18,
   h4: 14,
   h5: 11,
   body1: 30,
