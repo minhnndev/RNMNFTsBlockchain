@@ -13,6 +13,8 @@ export const styles = StyleSheet.create({
     zIndex: 2,
   },
   image: {
+    // width: 300,
+    height: 500,
     marginHorizontal: SIZES.radius,
     marginTop: SIZES.padding - 4,
     borderRadius: SIZES.radius,

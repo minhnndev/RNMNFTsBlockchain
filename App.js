@@ -13,7 +13,7 @@ import store from './src/redux/store/store';
 const App = () => {
   LogBox.ignoreLogs([
     'Remote Debugger',
-    'VirtualizedLists should never be nested',
+    'VirtualizedLists should never be nested inside plain ScrollViews',
     'Non-serializable values were found in the navigation state',
   ]);
   return (

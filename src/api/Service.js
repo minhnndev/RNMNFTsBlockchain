@@ -27,9 +27,9 @@ export const getDataCoin = async url => {
     });
 };
 
-export const getDataNFTs = async url => {
+export const getDataNFTsAsset = async url => {
   return await axios
-    .get(NFTS_URL + url, {
+    .get(NFTS_URL, {
       headers: getHeader(),
     })
     .then(res => {

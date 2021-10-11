@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Animated,
   FlatList,
   Text,
   View,
@@ -11,7 +10,7 @@ import {
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import {SharedElement} from 'react-native-shared-element';
 import * as Animatable from 'react-native-animatable';
-import {COLORS, FONTS, SIZES, ITEM, spec} from '../../constants';
+import {COLORS, FONTS, SIZES} from '../../constants';
 import {styles} from './style';
 
 const zoomIn = {
@@ -27,7 +26,7 @@ const zoomIn = {
 
 const Details = ({navigation, route}) => {
   const {item} = route.params;
-  const attribute = Object.entries(item.properties);
+  console.log('DATA NFT: ', item);
   return (
     <View style={styles.container}>
       <ScrollView>
@@ -38,24 +37,38 @@ const Details = ({navigation, route}) => {
           style={styles.arrowBack}
           onPress={() => navigation.goBack()}
         />
-        <SharedElement id={`${item.token_id}.photo`}>
+        <SharedElement id={`item.${item.token_id}.photo`}>
           <Image
-            source={item.image_url}
-            resizeMode="cover"
-            style={styles.image}
+            style={[
+              styles.image,
+              {
+                backgroundColor: item.background_color
+                  ? `#${item.background_color}`
+                  : COLORS.black,
+              },
+            ]}
+            source={{
+              uri: item.image_url,
+            }}
+            resizeMode="contain"
           />
         </SharedElement>
         <View style={{marginHorizontal: SIZES.padding}}>
           <Text
             style={{color: COLORS.white, ...FONTS.h3, fontWeight: FONTS.bold}}>
-            Description: {item.desc}
+            Name: {item.name}
+          </Text>
+          <Text
+            style={{color: COLORS.white, ...FONTS.h3, fontWeight: FONTS.bold}}>
+            Description: {item.description}
           </Text>
         </View>
         <View style={styles.content}>
           <FlatList
             numColumns={3}
-            data={attribute}
-            keyExtractor={i => i}
+            data={item.traits}
+            keyExtractor={i => i.token_id}
+            // eslint-disable-next-line no-shadow
             renderItem={({item, index}) => {
               return (
                 <Animatable.View
@@ -64,7 +77,7 @@ const Details = ({navigation, route}) => {
                   delay={400 + index * 100}
                   style={styles.containerAtb}>
                   <Text style={{color: COLORS.white, ...FONTS.h4}}>
-                    {item[0]}
+                    {item.trait_type}
                   </Text>
                   <Text
                     style={{
@@ -72,7 +85,7 @@ const Details = ({navigation, route}) => {
                       ...FONTS.h3,
                       fontWeight: FONTS.bold,
                     }}>
-                    {item[1]}
+                    {item.value}
                   </Text>
                 </Animatable.View>
               );
@@ -124,9 +137,9 @@ const Details = ({navigation, route}) => {
   );
 };
 
-Details.sharedElements = (route, ortherRoute, showing) => {
+Details.sharedElements = (route, otherRoute, showing) => {
   const {item} = route.params;
-  return [`${item.token_id}.photo`];
+  return [`item.${item.token_id}.photo`];
 };
 
 export default Details;

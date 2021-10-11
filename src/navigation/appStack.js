@@ -1,10 +1,15 @@
 import React from 'react';
-import {createStackNavigator} from '@react-navigation/stack';
+import {
+  createStackNavigator,
+  CardStyleInterpolators,
+} from '@react-navigation/stack';
+import {createSharedElementStackNavigator} from 'react-navigation-shared-element';
 
 import Tabs from './tabNavigation';
 import {Home, Profile, Details, Connect} from '../screens';
 
-const Stack = createStackNavigator();
+// const Stack = createStackNavigator();
+const Stack = createSharedElementStackNavigator();
 
 const appStack = () => {
   return (
@@ -12,7 +17,24 @@ const appStack = () => {
       initialRouteName="Main"
       screenOptions={{headerShown: false}}>
       <Stack.Screen name="Main" component={Tabs} />
-      <Stack.Screen name="Details" component={Details} />
+      <Stack.Screen
+        name="Details"
+        component={Details}
+        options={{
+          gestureEnabled: true,
+          transitionSpec: {
+            open: {animation: 'timing', config: {duration: 200}},
+            close: {animation: 'timing', config: {duration: 200}},
+          },
+          cardStyleInterpolator: ({current: {progress}}) => {
+            return {
+              cardStyle: {
+                opacity: progress,
+              },
+            };
+          },
+        }}
+      />
       <Stack.Screen name="Connect" component={Connect} />
     </Stack.Navigator>
   );

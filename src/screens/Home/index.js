@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import {FlatList, Text, TouchableOpacity, View, Image} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {connect} from 'react-redux';
@@ -10,16 +10,25 @@ import {COLORS, FONTS, icons, SIZES, NAME} from '../../constants';
 import {styles} from './style';
 
 import {nftAssets} from './data';
+import {getNFTsAssets} from '../../redux/actions/nftAssetsActions';
 
 const Home = props => {
+  const {assets, getAssets} = props;
+  const [limit, setLimit] = useState(20);
+  console.log('Assets DATA: ', assets.assets);
   const navigation = useNavigation();
+
+  useEffect(() => {
+    getAssets();
+  }, [getAssets]);
+
   const renderItemAssets = () => {
     return (
       <View style={styles.flex1}>
         <FlatList
           style={styles.main}
           contentContainerStyle={styles.listAssets}
-          data={nftAssets}
+          data={assets.assets}
           keyExtractor={item => item.token_id}
           ListHeaderComponent={
             <View style={styles.rowBetween}>
@@ -32,25 +41,45 @@ const Home = props => {
               <View style={styles.containerAssets}>
                 <TouchableOpacity
                   onPress={() => navigation.navigate('Details', {item})}>
-                  <SharedElement id={`${item.token_id}.photo`}>
+                  <SharedElement id={`item.${item.token_id}.photo`}>
                     <Image
-                      style={styles.imageAssets}
-                      source={item.image_url}
+                      style={[
+                        styles.imageAssets,
+                        {backgroundColor: `#${item.background_color}`},
+                      ]}
+                      source={{
+                        uri: item.image_url,
+                      }}
                       resizeMode="cover"
                     />
                   </SharedElement>
                 </TouchableOpacity>
                 <View style={styles.dataAssets}>
                   <View>
-                    <Text style={styles.nameAssets}>{item.name}</Text>
+                    <Text
+                      style={[
+                        styles.nameAssets,
+                        // eslint-disable-next-line react-native/no-inline-styles
+                        {fontSize: 18},
+                      ]}>
+                      {item.name ? item.name : item.collection.name}
+                    </Text>
                     <View style={styles.containerInfo}>
-                      <Image style={styles.avatar} source={item.owner_image} />
-                      <Text style={styles.author}>{item.owner}</Text>
+                      <Image
+                        style={styles.avatar}
+                        source={{
+                          uri: item.owner.profile_img_url,
+                        }}
+                      />
+                      <Text style={styles.author}>{item.name}</Text>
                     </View>
                   </View>
                   <TouchableOpacity style={styles.buyContainer}>
                     <Text style={styles.currentBid}>Current Bid</Text>
-                    <Text style={styles.price}>0.01 ETH</Text>
+                    <Text style={styles.price}>
+                      {/* {item.last_sale.payment_token.eth_price} ETH */} 0.01
+                      ETH
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -85,4 +114,18 @@ const Home = props => {
   );
 };
 
-export default Home;
+const mapStateToProps = state => {
+  return {
+    assets: state.asset.assets,
+  };
+};
+
+const mapDispatchToProps = dispatch => {
+  return {
+    getAssets: () => {
+      return dispatch(getNFTsAssets());
+    },
+  };
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(Home);
