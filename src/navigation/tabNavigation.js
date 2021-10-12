@@ -3,7 +3,9 @@ import {TouchableOpacity, View, StyleSheet} from 'react-native';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {connect} from 'react-redux';
 import {setTradeModalVisibility} from '../redux/actions/tabActions';
-import {Home, Portfolio, Market, Profile} from '../screens';
+
+import {Home, Search, Market, Profile} from '../screens';
+
 import {TabIcon} from '../components';
 import {COLORS, icons} from '../constants';
 
@@ -52,8 +54,8 @@ const Tabs = ({setTradeModalVisibility, isTradeModalVisible}) => {
         }}
       />
       <Tab.Screen
-        name="Portfolio"
-        component={Portfolio}
+        name="Search"
+        component={Search}
         options={{
           tabBarIcon: ({focused}) => {
             if (!isTradeModalVisible) {
@@ -72,7 +74,7 @@ const Tabs = ({setTradeModalVisibility, isTradeModalVisible}) => {
         }}
       />
       <Tab.Screen
-        name="Trade"
+        name="Create"
         component={Home}
         options={{
           tabBarIcon: ({focused}) => {

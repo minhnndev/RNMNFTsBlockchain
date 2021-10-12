@@ -33,7 +33,7 @@ const styles = StyleSheet.create({
     borderRadius: SIZES.radius,
     backgroundColor: COLORS.white,
   },
-  iconStyle: {width: 20, height: 20},
+  iconStyle: {width: 24, height: 24},
   label: {
     marginHorizontal: SIZES.base,
     ...FONTS.h3,

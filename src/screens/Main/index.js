@@ -41,13 +41,13 @@ const Main = ({isTradeModalVisible, children}) => {
       {/* Modal */}
       <Animated.View style={[styles.animated, {top: modalY}]}>
         <IconTextButton
-          label="Transfer"
-          icon={icons.send}
+          label="Single"
+          icon={icons.nft}
           onPress={() => console.log('Transfer')}
         />
         <IconTextButton
-          label="Withdraw"
-          icon={icons.withdraw}
+          label="Collection"
+          icon={icons.collection}
           containerStyle={{marginTop: SIZES.base}}
           onPress={() => console.log('Withdraw')}
         />

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {
   FlatList,
   Text,
@@ -26,7 +26,15 @@ const zoomIn = {
 
 const Details = ({navigation, route}) => {
   const {item} = route.params;
-  console.log('DATA NFT: ', item);
+  const [sizeImage, setSizeImage] = useState({w: 500, h: 500});
+  // console.log('DATA NFT: ', item);
+  const bestHeight =
+    (sizeImage.h / sizeImage.w) * (SIZES.width - SIZES.padding);
+  // console.log(SIZES.width - SIZES.padding);
+  React.useEffect(() => {
+    Image.getSize(item.image_url, (w, h) => setSizeImage({w, h}));
+  }, [item.image_url]);
+  // console.log('Size: ', sizeImage);
   return (
     <View style={styles.container}>
       <ScrollView>
@@ -42,6 +50,8 @@ const Details = ({navigation, route}) => {
             style={[
               styles.image,
               {
+                width: SIZES.width - SIZES.padding,
+                height: bestHeight,
                 backgroundColor: item.background_color
                   ? `#${item.background_color}`
                   : COLORS.black,
@@ -50,24 +60,47 @@ const Details = ({navigation, route}) => {
             source={{
               uri: item.image_url,
             }}
-            resizeMode="contain"
+            resizeMode="cover"
           />
         </SharedElement>
-        <View style={{marginHorizontal: SIZES.padding}}>
+        <View style={styles.containerThumnail}>
+          <View />
+          <View
+            style={[
+              styles.containerOwner,
+              {
+                backgroundColor: item.background_color
+                  ? `#${item.background_color}`
+                  : COLORS.transparentWhite,
+              },
+            ]}>
+            <Image
+              style={styles.avatar}
+              source={{
+                uri: item.owner.profile_img_url,
+              }}
+            />
+            <Text style={styles.author}>
+              {item.owner?.user?.username
+                ? item.owner?.user?.username.substring(0, 15)
+                : 'Anonymus'}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.content}>
           <Text
             style={{color: COLORS.white, ...FONTS.h3, fontWeight: FONTS.bold}}>
             Name: {item.name}
           </Text>
-          <Text
-            style={{color: COLORS.white, ...FONTS.h3, fontWeight: FONTS.bold}}>
+          <Text style={{color: COLORS.white, ...FONTS.h4}}>
             Description: {item.description}
           </Text>
         </View>
-        <View style={styles.content}>
+        <View style={styles.properties}>
           <FlatList
             numColumns={3}
             data={item.traits}
-            keyExtractor={i => i.token_id}
+            keyExtractor={i => i.trait_count}
             // eslint-disable-next-line no-shadow
             renderItem={({item, index}) => {
               return (
@@ -76,17 +109,9 @@ const Details = ({navigation, route}) => {
                   duration={500}
                   delay={400 + index * 100}
                   style={styles.containerAtb}>
-                  <Text style={{color: COLORS.white, ...FONTS.h4}}>
-                    {item.trait_type}
-                  </Text>
-                  <Text
-                    style={{
-                      color: COLORS.white,
-                      ...FONTS.h3,
-                      fontWeight: FONTS.bold,
-                    }}>
-                    {item.value}
-                  </Text>
+                  <Text style={styles.traitType}>{item.trait_type}</Text>
+                  <Text style={styles.traitValue}>{item.value}</Text>
+                  <Text style={styles.traitCount}>{item.trait_count}</Text>
                 </Animatable.View>
               );
             }}
@@ -107,7 +132,26 @@ const Details = ({navigation, route}) => {
           <Text style={{color: COLORS.white, ...FONTS.h4}}>Current price</Text>
           <Text
             style={{color: COLORS.white, ...FONTS.h3, fontWeight: FONTS.bold}}>
-            0.01 ETH (~ $36.235)
+            {item.last_sale?.payment_token
+              ? parseInt(item.last_sale?.payment_token?.eth_price, 2).toFixed(2)
+              : 0}{' '}
+            {item.last_sale?.payment_token
+              ? item.last_sale?.payment_token?.symbol
+              : ''}{' '}
+            <Text
+              style={{
+                color: COLORS.white,
+                ...FONTS.h4,
+              }}>
+              (~{' '}
+              {item.last_sale?.payment_token
+                ? parseInt(
+                    item.last_sale?.payment_token?.usd_price,
+                    10,
+                  ).toFixed(2)
+                : 0}{' '}
+              USD )
+            </Text>
           </Text>
           <View style={styles.rowAround}>
             <TouchableOpacity style={styles.buttonBuy}>

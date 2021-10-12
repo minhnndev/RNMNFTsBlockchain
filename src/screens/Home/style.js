@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   containerAssets: {
     marginBottom: SIZES.padding * 2,
   },
-  containerInfo: {
+  containerOwner: {
     flexDirection: 'row',
     alignItems: 'center',
   },

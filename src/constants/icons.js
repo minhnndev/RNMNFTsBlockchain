@@ -11,6 +11,8 @@ const verified = require('../assets/icons/verified.png');
 const withdraw = require('../assets/icons/withdraw.png');
 const plus = require('../assets/icons/plus.png');
 const search = require('../assets/icons/search.png');
+const nft = require('../assets/icons/nft.png');
+const collection = require('../assets/icons/collection.png');
 
 export default {
   briefcase,
@@ -26,4 +28,6 @@ export default {
   withdraw,
   plus,
   search,
+  nft,
+  collection,
 };

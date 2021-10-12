@@ -1,4 +1,4 @@
-import { ImageSourcePropType } from 'react-native';
+import {ImageSourcePropType} from 'react-native';
 
 declare module '*.png' {
   export default ImageSourcePropType;
@@ -17,5 +17,5 @@ declare module '*.gif' {
 }
 
 declare module '*.mp4' {
-  export default unknown;
+  export default ImageSourcePropType;
 }

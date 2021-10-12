@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
   image: {
     // width: 300,
     height: 500,
+    // overflow: 'hidden',
     marginHorizontal: SIZES.radius,
     marginTop: SIZES.padding - 4,
     borderRadius: SIZES.radius,
@@ -30,6 +31,34 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     flexDirection: 'row',
     marginTop: 12,
+  },
+  containerThumnail: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  containerOwner: {
+    width: SIZES.width / 2.5,
+    marginHorizontal: SIZES.padding,
+    flexDirection: 'row',
+    alignItems: 'center',
+    // backgroundColor: COLORS.white,
+    marginTop: -24,
+    borderRadius: 50,
+    padding: 6,
+    shadowColor: COLORS.black,
+    shadowOpacity: 0.7,
+    elevation: 10,
+  },
+  avatar: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    marginRight: SIZES.radius,
+  },
+  author: {
+    ...FONTS.h4,
+    color: COLORS.black,
+    fontWeight: 'bold',
   },
   buttonBuy: {
     width: 150,
@@ -49,6 +78,11 @@ export const styles = StyleSheet.create({
     borderColor: COLORS.blue,
   },
   content: {
+    // width: SIZES.width,
+    marginHorizontal: SIZES.padding,
+    marginTop: SIZES.padding,
+  },
+  properties: {
     width: SIZES.width,
     alignItems: 'center',
     marginVertical: SIZES.padding / 2,
@@ -62,5 +96,20 @@ export const styles = StyleSheet.create({
     borderColor: COLORS.blue,
     borderWidth: 0.5,
     margin: SIZES.radius / 3,
+    backgroundColor: COLORS.transparentBlue,
+  },
+  traitType: {
+    color: COLORS.lightGray3,
+    ...FONTS.h5,
+    textTransform: 'uppercase',
+  },
+  traitValue: {
+    color: COLORS.white,
+    ...FONTS.h4,
+    fontWeight: FONTS.bold,
+  },
+  traitCount: {
+    color: COLORS.white,
+    ...FONTS.h5,
   },
 });

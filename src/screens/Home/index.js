@@ -8,13 +8,12 @@ import {SharedElement} from 'react-native-shared-element';
 import {Main} from '../';
 import {COLORS, FONTS, icons, SIZES, NAME} from '../../constants';
 import {styles} from './style';
-
-import {nftAssets} from './data';
 import {getNFTsAssets} from '../../redux/actions/nftAssetsActions';
 
 const Home = props => {
   const {assets, getAssets} = props;
   const [limit, setLimit] = useState(20);
+  console.log('Limit: ', limit);
   console.log('Assets DATA: ', assets.assets);
   const navigation = useNavigation();
 
@@ -36,6 +35,10 @@ const Home = props => {
               <Feather name="chevron-right" size={28} color={COLORS.white} />
             </View>
           }
+          onEndReachedThreshold={0.5}
+          onEndReached={() => {
+            setLimit(limit + 10);
+          }}
           renderItem={({item}) => {
             return (
               <View style={styles.containerAssets}>
@@ -45,7 +48,11 @@ const Home = props => {
                     <Image
                       style={[
                         styles.imageAssets,
-                        {backgroundColor: `#${item.background_color}`},
+                        {
+                          backgroundColor: item.background_color
+                            ? `#${item.background_color}`
+                            : COLORS.black,
+                        },
                       ]}
                       source={{
                         uri: item.image_url,
@@ -60,25 +67,36 @@ const Home = props => {
                       style={[
                         styles.nameAssets,
                         // eslint-disable-next-line react-native/no-inline-styles
-                        {fontSize: 18},
+                        {fontSize: item.name?.length < 18 ? 24 : 18},
                       ]}>
                       {item.name ? item.name : item.collection.name}
                     </Text>
-                    <View style={styles.containerInfo}>
+                    <View style={styles.containerOwner}>
                       <Image
                         style={styles.avatar}
                         source={{
                           uri: item.owner.profile_img_url,
                         }}
                       />
-                      <Text style={styles.author}>{item.name}</Text>
+                      <Text style={styles.author}>
+                        {item.owner?.user?.username
+                          ? item.owner?.user?.username.substring(0, 24)
+                          : 'Anonymus'}
+                      </Text>
                     </View>
                   </View>
                   <TouchableOpacity style={styles.buyContainer}>
                     <Text style={styles.currentBid}>Current Bid</Text>
                     <Text style={styles.price}>
-                      {/* {item.last_sale.payment_token.eth_price} ETH */} 0.01
-                      ETH
+                      {item.last_sale?.payment_token
+                        ? parseInt(
+                            item.last_sale?.payment_token?.eth_price,
+                            2,
+                          ).toFixed(2)
+                        : 0}{' '}
+                      {item.last_sale?.payment_token
+                        ? item.last_sale?.payment_token?.symbol
+                        : ''}
                     </Text>
                   </TouchableOpacity>
                 </View>

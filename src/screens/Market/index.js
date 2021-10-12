@@ -199,7 +199,7 @@ const Market = props => {
                               />
                             </View>
                             <View style={styles.flex1}>
-                              <Text style={{color: COLORS.white, ...FONTS.h3}}>
+                              <Text style={{color: COLORS.white, ...FONTS.h4}}>
                                 {item.name}
                               </Text>
                             </View>
@@ -369,7 +369,7 @@ const Market = props => {
         {/* {Tabbar} */}
         {renderTabBar()}
         {/* {Button} */}
-        {renderButton()}
+        {/* {renderButton()} */}
         {/* {List} */}
         {renderList()}
       </View>

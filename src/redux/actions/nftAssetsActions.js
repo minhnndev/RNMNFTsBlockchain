@@ -19,10 +19,10 @@ export const getNftAssetsFailure = error => ({
   payload: {error},
 });
 
-export const getNFTsAssets = (direction = 'asc', limit = 20) => {
+export const getNFTsAssets = (limit = 40) => {
   return dispatch => {
     dispatch(getNftAssetsBegin());
-    let apiURL = `https://api.opensea.io/api/v1/assets?order_direction=${direction}&offset=0&limit=${limit}`;
+    let apiURL = `https://api.opensea.io/api/v1/assets?order_direction=asc&offset=0&limit=${limit}`;
 
     return axios({
       url: apiURL,

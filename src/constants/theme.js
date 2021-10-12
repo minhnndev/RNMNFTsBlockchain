@@ -26,6 +26,7 @@ export const COLORS = {
   red: '#D84035',
   black: '#000000',
   blue: '#3772FF',
+  transparentBlue: 'rgba(55, 114, 255, 0.07)',
   darkBlue: '#232631',
   gray: '#212125',
   gray1: '#1f1f1f',
