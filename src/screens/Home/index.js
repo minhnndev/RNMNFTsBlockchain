@@ -2,11 +2,11 @@ import React, {useState, useEffect} from 'react';
 import {FlatList, Text, TouchableOpacity, View, Image} from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';
 import {connect} from 'react-redux';
-import {useFocusEffect, useNavigation} from '@react-navigation/native';
+import {useNavigation} from '@react-navigation/native';
 import {SharedElement} from 'react-native-shared-element';
 
 import {Main} from '../';
-import {COLORS, FONTS, icons, SIZES, NAME} from '../../constants';
+import {COLORS, SIZES, NAME} from '../../constants';
 import {styles} from './style';
 import {getNFTsAssets} from '../../redux/actions/nftAssetsActions';
 

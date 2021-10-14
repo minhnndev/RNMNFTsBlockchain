@@ -13,9 +13,6 @@ const HeaderBar = ({title}) => {
 export default HeaderBar;
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
   main: {
     paddingHorizontal: SIZES.padding,
   },
