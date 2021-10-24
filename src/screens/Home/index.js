@@ -35,6 +35,7 @@ const Home = props => {
               <Feather name="chevron-right" size={28} color={COLORS.white} />
             </View>
           }
+          scrollToEnd={() => console.log('Cuon ne ba')}
           onEndReachedThreshold={0.5}
           onEndReached={() => {
             setLimit(limit + 10);
