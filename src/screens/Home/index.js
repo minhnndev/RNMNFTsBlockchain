@@ -10,11 +10,16 @@ import {COLORS, SIZES, NAME} from '../../constants';
 import {styles} from './style';
 import {getNFTsAssets} from '../../redux/actions/nftAssetsActions';
 
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import WalletConnectClient from '@walletconnect/client';
+import {CLIENT_EVENTS} from '@walletconnect/client';
+import {PairingTypes} from '@walletconnect/types';
+
 const Home = props => {
   const {assets, getAssets} = props;
   const [limit, setLimit] = useState(20);
   console.log('Limit: ', limit);
-  console.log('Assets DATA: ', assets.assets);
+  // console.log('Assets DATA: ', assets.assets);
   const navigation = useNavigation();
 
   useEffect(() => {
@@ -35,7 +40,6 @@ const Home = props => {
               <Feather name="chevron-right" size={28} color={COLORS.white} />
             </View>
           }
-          scrollToEnd={() => console.log('Cuon ne ba')}
           onEndReachedThreshold={0.5}
           onEndReached={() => {
             setLimit(limit + 10);

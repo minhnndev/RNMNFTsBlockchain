@@ -1,11 +1,8 @@
 import React from 'react';
 import {
-  Animated,
-  FlatList,
   Text,
   View,
   TouchableOpacity,
-  StyleSheet,
   Image,
 } from 'react-native';
 import Feather from 'react-native-vector-icons/Feather';

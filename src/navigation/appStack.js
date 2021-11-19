@@ -6,7 +6,7 @@ import {
 import {createSharedElementStackNavigator} from 'react-navigation-shared-element';
 
 import Tabs from './tabNavigation';
-import {Home, Profile, Details, Connect} from '../screens';
+import {Home, Profile, Details, Upload, Connect} from '../screens';
 
 // const Stack = createStackNavigator();
 const Stack = createSharedElementStackNavigator();
@@ -36,6 +36,7 @@ const appStack = () => {
         }}
       />
       <Stack.Screen name="Connect" component={Connect} />
+      <Stack.Screen name="Upload" component={Upload} />
     </Stack.Navigator>
   );
 };

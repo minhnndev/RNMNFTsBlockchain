@@ -1,12 +1,24 @@
 import React, {useEffect, useRef} from 'react';
-import {Animated, View, Modal} from 'react-native';
+import {Animated, View, Alert} from 'react-native';
 import {connect} from 'react-redux';
+import {useNavigation} from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 import {styles} from './style';
 import {IconTextButton} from '../../components';
 import {icons, SIZES} from '../../constants';
+import {Upload} from '..';
 
 const Main = ({isTradeModalVisible, children}) => {
+  const navigation = useNavigation();
+  const showToast = () => {
+    Toast.show({
+      type: 'info',
+      text1: 'Create Collection',
+      text2: 'This is comming soon ... 👋',
+    });
+  };
+
   const modalAnimatedValue = React.useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
@@ -43,13 +55,13 @@ const Main = ({isTradeModalVisible, children}) => {
         <IconTextButton
           label="Single"
           icon={icons.nft}
-          onPress={() => console.log('Transfer')}
+          onPress={() => navigation.navigate(Upload)}
         />
         <IconTextButton
           label="Collection"
           icon={icons.collection}
           containerStyle={{marginTop: SIZES.base}}
-          onPress={() => console.log('Withdraw')}
+          onPress={() => showToast()}
         />
       </Animated.View>
     </View>
